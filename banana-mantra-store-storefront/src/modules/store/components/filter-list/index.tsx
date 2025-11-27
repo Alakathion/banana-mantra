@@ -27,8 +27,6 @@ const FilterList = ({ filterBy, 'data-testid': dataTestId }: FilterListProps) =>
   )
 
   const setQueryParams = (name: string, value: string) => {
-    console.log(name)
-    console.log(value)
     const query = createQueryString(name, value)
     router.push(`${pathname}?${query}`)
   }

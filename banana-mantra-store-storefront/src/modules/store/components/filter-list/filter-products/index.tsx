@@ -21,7 +21,7 @@ const FilterProducts = ({
 
   useEffect(() => {
     const fetchOptions = async () => {
-        const { collections } = await listCollections()
+        let { collections } = await listCollections()
         setFilterOptions(collections)
     }
     fetchOptions()
@@ -29,7 +29,6 @@ const FilterProducts = ({
 
 
   const handleChange = (value: string) => {
-    console.log(value)
     setQueryParams("filterBy", value)
   }
 
@@ -38,7 +37,7 @@ const FilterProducts = ({
       title=""
       items={filterOptions.map(c => ({
         label: c.title,
-        value: c.title
+        value: c.id
         }))}
       value={filterBy}
       handleChange={handleChange}

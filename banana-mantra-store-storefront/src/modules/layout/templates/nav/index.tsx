@@ -4,14 +4,12 @@ import { listRegions } from "@lib/data/regions"
 import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
-import SideMenu from "@modules/layout/components/side-menu"
-
-const MenuItems = {
-  Home: "/",
-  NosBananes: "/store",
-  APropos: "/account",
-  Contacts: "/cart",
-}
+const MenuItems = [
+  {name:'Home', url:"/"},
+  {name:'Nos Bananes', url:"/store"},
+  {name:'A Propos', url:"/account"},
+  {name:'Contacts', url:"/cart"},
+]
 
 export default async function Nav() {
   const regions = await listRegions().then((regions: StoreRegion[]) => regions)
@@ -32,12 +30,12 @@ export default async function Nav() {
 
           </div>
           <div className="flex items-center gap-x-6 h-full flex-1 basis-0 justify-center">
-            {Object.entries(MenuItems).map(([name, href]) => {
+            {MenuItems.map(({name,url}) => {
                           return (
                               <LocalizedClientLink
                                 key={name}
-                                href={href}
-                                className="text-xl leading-10 hover:text-ui-fg-disabled font-semibold mx-auto"
+                                href={url}
+                                className="text-xl leading-10 hover:text-ui-fg-disabled font-semibold mx-auto w-full whitespace-nowrap"
                                 data-testid={`${name.toLowerCase()}-link`}
                               >
                                 {name}
@@ -64,7 +62,7 @@ export default async function Nav() {
         </nav>
 
           
-        <div className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between w-screen h-2/3 text-small-regular border-t border-gray-200">
+        <div className="content-container txt-xsmall-plus text-ui-fg-subtle flex items-center justify-between h-2/3 text-small-regular border-t border-gray-200">
 
             <div className="flex items-center mx-auto h-full">
               <LocalizedClientLink

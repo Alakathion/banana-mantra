@@ -16,6 +16,7 @@ type PaginatedProductsParams = {
 
 export default async function PaginatedProducts({
   sortBy,
+  filterBy,
   page,
   collectionId,
   categoryId,
@@ -23,6 +24,7 @@ export default async function PaginatedProducts({
   countryCode,
 }: {
   sortBy?: SortOptions
+  filterBy?: string
   page: number
   collectionId?: string
   categoryId?: string
@@ -31,6 +33,11 @@ export default async function PaginatedProducts({
 }) {
   const queryParams: PaginatedProductsParams = {
     limit: 12,
+  }
+
+
+  if (filterBy && filterBy !== 'all') {
+    queryParams["collection_id"] = [filterBy]
   }
 
   if (collectionId) {

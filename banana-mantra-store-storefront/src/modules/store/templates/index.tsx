@@ -32,9 +32,6 @@ const StoreTemplate = ({
     sortTitle = 'Sur Mesure'
   }
 
-  console.log(filter)
-  console.log(sort)
-
   return (
     <div
       className="small:flex-row small:items-start py-6 content-container bg-gradient-to-r from-yellow-100 to-pink-100 max-w-none pl-10 pr-10 "
@@ -51,6 +48,7 @@ const StoreTemplate = ({
         <Suspense fallback={<SkeletonProductGrid />}>
           <PaginatedProducts
             sortBy={sort}
+            filterBy={filter}
             page={pageNumber}
             countryCode={countryCode}
           />

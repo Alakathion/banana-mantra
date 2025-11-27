@@ -1,13 +1,7 @@
-'use client'
-import { Github } from "@medusajs/icons"
-import { Button, Heading } from "@medusajs/ui"
-import { Swiper,SwiperSlide } from "swiper/react"
-import { Autoplay } from 'swiper/modules'
-import 'swiper/css'
-import "swiper/css/autoplay"
 
+import { listProducts } from "@lib/data/products"
+import ProductSlider from "./product-slider"
 
-const PRODUCT_LIMIT = 12
 
 type PaginatedProductsParams = {
   limit: number
@@ -17,13 +11,20 @@ type PaginatedProductsParams = {
   order?: string
 }
 
-const Hero = () => {
 
+const Hero = async (
+  {countryCode} : {countryCode: string} ) => {
+  const queryParams: PaginatedProductsParams = {
+    limit: 12,
+  }
 
-    const queryParams: PaginatedProductsParams = {
-      limit: 12,
-    }
-
+  const {
+    response: { products },
+  } = await listProducts({
+    countryCode: countryCode,
+    queryParams,
+  })
+    
 
   return (
     <div className="w-full border-b border-ui-border-base relative bg-ui-bg-subtle">
@@ -44,26 +45,8 @@ const Hero = () => {
                       Collection Premium de Sacs Bananes
                   </p>
               </div>
-
-              <Swiper
-                className="bg-white bg-opacity-90 rounded-2xl p-6 retro-shadow mb-8 h-48"
-                slidesPerView={3}
-                onSlideChange={() => console.log('slide change')}
-                onSwiper={(swiper) => console.log(swiper)}
-                modules={[Autoplay]}
-                autoplay={{
-                  delay: 2000,
-                  disableOnInteraction: false,
-                }}
-              >
-                <SwiperSlide className="flex-shrink-0 w-48 h-48 bg-yellow-400 rounded-2xl flex items-center justify-center text-6xl">👜</SwiperSlide>
-                <SwiperSlide className="flex-shrink-0 w-48 h-48 bg-pink-400 rounded-2xl flex items-center justify-center text-6xl">🎒</SwiperSlide>
-                <SwiperSlide className="flex-shrink-0 w-48 h-48 bg-blue-400 rounded-2xl flex items-center justify-center text-6xl">👝</SwiperSlide>
-                <SwiperSlide className="flex-shrink-0 w-48 h-48 bg-green-400 rounded-2xl flex items-center justify-center text-6xl">🛍️</SwiperSlide>
-                <SwiperSlide className="flex-shrink-0 w-48 h-48 bg-purple-400 rounded-2xl flex items-center justify-center text-6xl">🎪</SwiperSlide>
-                <SwiperSlide className="flex-shrink-0 w-48 h-48 bg-orange-400 rounded-2xl flex items-center justify-center text-6xl">👜</SwiperSlide>
-                <SwiperSlide className="flex-shrink-0 w-48 h-48 bg-red-400 rounded-2xl flex items-center justify-center text-6xl">🎒</SwiperSlide>
-              </Swiper>
+            
+            <ProductSlider products={products} />
             </div>
       </section>
     </div>
