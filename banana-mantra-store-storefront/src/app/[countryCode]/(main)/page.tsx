@@ -1,9 +1,12 @@
+
 import { Metadata } from "next"
 
 import Hero from "@modules/home/components/hero"
 import { listCollections } from "@lib/data/collections"
 import { getRegion } from "@lib/data/regions"
 import StoreTemplate from "@modules/store/templates"
+import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+
 
 export const metadata: Metadata = {
   title: "Medusa Next.js Starter Template",
@@ -13,8 +16,11 @@ export const metadata: Metadata = {
 
 export default async function Home(props: {
   params: Promise<{ countryCode: string }>
+  searchParams: {sortBy:SortOptions, filterBy: string, page: string }
 }) {
   const params = await props.params
+
+  const {sortBy,filterBy,page} = await props.searchParams
 
   const { countryCode } = params
 
@@ -31,7 +37,7 @@ export default async function Home(props: {
   return (
     <>
       <Hero countryCode={countryCode} />
-      <StoreTemplate   sortBy='all' filterBy='all' countryCode={countryCode} />
+      <StoreTemplate sortBy={sortBy} filterBy={filterBy} countryCode={countryCode} page={page} />
     </>
   )
 }

@@ -7,8 +7,8 @@ import CartButton from "@modules/layout/components/cart-button"
 const MenuItems = [
   {name:'Home', url:"/"},
   {name:'Nos Bananes', url:"/store"},
-  {name:'A Propos', url:"/account"},
-  {name:'Contacts', url:"/cart"},
+  {name:'A Propos', url:"/"},
+  {name:'Contacts', url:"/"},
 ]
 
 export default async function Nav() {

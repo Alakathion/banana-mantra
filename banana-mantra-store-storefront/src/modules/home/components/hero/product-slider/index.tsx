@@ -55,14 +55,14 @@ const ImageOrPlaceholder = ({
     <Image
       src={image}
       alt="Thumbnail"
-      className="absolute inset-0 object-cover object-center rounded-t-xl"
+      className="absolute inset-0 object-cover object-center"
       draggable={false}
       quality={50}
       sizes="square"
       fill
     />
   ) : (
-    <div className="w-full h-full absolute inset-0 flex items-center justify-center rounded-t-xl">
+    <div className="w-full h-full absolute inset-0 flex items-center justify-center">
       <PlaceholderImage size={size === "small" ? 16 : 24} />
     </div>
   )

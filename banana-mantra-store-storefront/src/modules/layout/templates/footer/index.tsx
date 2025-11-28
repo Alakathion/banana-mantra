@@ -32,7 +32,7 @@ export default async function Footer() {
                           <p className="text-gray-600 mt-1 font-semibold ml-5 mr-5">📱 Instagram</p>
                         </a>
                         <a href="https://www.facebook.com/foxtory" target="_blank">
-                          <p className="text-gray-600 mt-1 font-semibold">🐦 Twitter </p>
+                          <p className="text-gray-600 mt-1 font-semibold">🐦 Facebook </p>
                         </a>
 
                       </div>
