@@ -28,7 +28,7 @@
     "@medusajs/medusa": "2.11.3"
   },
   "devDependencies": {
-    "@medusajs/test-utils": "2.12.1",
+    "@medusajs/test-utils": "2.12.2",
     "@swc/core": "1.15.3",
     "@swc/jest": "^0.2.36",
     "@types/jest": "^29.5.13",
