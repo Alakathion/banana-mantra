@@ -25,7 +25,7 @@
     "@medusajs/admin-sdk": "2.13.1",
     "@medusajs/cli": "2.11.3",
     "@medusajs/framework": "2.11.2",
-    "@medusajs/medusa": "2.13.0"
+    "@medusajs/medusa": "2.13.1"
   },
   "devDependencies": {
     "@medusajs/test-utils": "2.13.1",
