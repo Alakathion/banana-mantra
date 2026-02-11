@@ -2539,7 +2539,7 @@
   integrity sha512-jGTk8UD/RdjsNZW8qq10r0RBvxL8OWtoT+kImlzPDFilmozzM+9QmIJsmze9UiSBrFU45ZxhTYBypn9q9z/VfQ==
 
 "@stripe/react-stripe-js@^5.3.0":
-  version "5.5.0"
+  version "5.6.0"
   dependencies:
     prop-types "^15.7.2"
 
