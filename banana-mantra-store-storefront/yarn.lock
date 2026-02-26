@@ -2618,7 +2618,7 @@
   integrity sha512-dRLjCWHYg4oaA77cxO64oO+7JwCwnIzkZPdrrC71jQmQtlhM556pwKo5bUzqvZndkVbeFLIIi+9TC40JNF5hNQ==
 
 "@types/lodash@^4.14.195":
-  version "4.17.23"
+  version "4.17.24"
   dependencies:
     "@types/node" "*"
     pg-protocol "*"
