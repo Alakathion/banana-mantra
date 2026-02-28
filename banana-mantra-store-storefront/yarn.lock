@@ -3156,7 +3156,7 @@ async-function@^1.0.0:
   integrity sha512-hsU18Ae8CDTR6Kgu9DYf0EbCr/a5iGL0rytQDobUcdpYOKokk8LEjVphnXkDkgpi0wYVsqrXuP0bZxJaTqdgoA==
 
 autoprefixer@^10.4.2:
-  version "10.4.25"
+  version "10.4.27"
   dependencies:
     browserslist "^4.24.4"
     caniuse-lite "^1.0.30001702"
