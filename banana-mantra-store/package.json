@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@medusajs/test-utils": "2.13.5",
-    "@swc/core": "1.15.21",
+    "@swc/core": "1.15.24",
     "@swc/jest": "^0.2.36",
     "@types/jest": "^29.5.13",
     "@types/node": "^20.0.0",
